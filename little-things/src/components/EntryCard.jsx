@@ -1,20 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useImageUrl } from '../hooks/useImageUrl'
 import '../styles/EntryCard.scss'
 
 export const EntryCard = ({ entry, onClick }) => {
-    const [imageUrl, setImageUrl] = useState('')
-
-    useEffect(() => {
-        if (!entry.image) {
-            setImageUrl('')
-            return
-        }
-
-        const url = URL.createObjectURL(entry.image)
-        setImageUrl(url)
-
-        return () => URL.revokeObjectURL(url)
-    }, [entry.image])
+    const imageUrl = useImageUrl(entry.image)
 
     return (
         <button className={`entry-card ${entry.type}`} type="button" onClick={() => onClick(entry)}>

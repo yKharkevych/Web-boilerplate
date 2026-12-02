@@ -29,7 +29,6 @@ export const Navigation = () => {
                     )}
                 </button>
             </div>
-            <NavLink to="/profile" className="navigation-link" onClick={closeDropdown}>Профіль</NavLink>
             <NavLink to="/contacts" className="navigation-link" onClick={closeDropdown}>Контакти</NavLink>
         </nav>
     )

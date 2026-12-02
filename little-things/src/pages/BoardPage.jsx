@@ -4,6 +4,7 @@ import { Slider } from '../components/Slider'
 import { EntryGrid } from '../components/EntryGrid'
 import { BoardControls } from '../components/BoardControls'
 import { Pagination } from '../components/Pagination'
+import { EntryModal } from '../components/EntryModal'
 import { useAuth } from '../hooks/useAuth'
 import { getEntries } from '../services/entryService'
 import '../styles/BoardPage.scss'
@@ -19,6 +20,7 @@ function BoardPage() {
     const [currentPage, setCurrentPage] = useState(1)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const [selectedEntry, setSelectedEntry] = useState(null)
 
     const entriesPerPage = 10
 
@@ -75,7 +77,7 @@ function BoardPage() {
     }
 
     function handleEntryClick(entry) {
-        console.log(entry)
+        setSelectedEntry(entry)
     }
 
     function handlePageChange(page) {
@@ -108,6 +110,10 @@ function BoardPage() {
     const startIndex = (activePage - 1) * entriesPerPage
     const visibleEntries = entries.slice(startIndex, startIndex + entriesPerPage)
 
+    function closeModal() {
+        setSelectedEntry(null)
+    }
+
     return (
         <div className="board-page">
             {!type && <Slider />}
@@ -130,6 +136,10 @@ function BoardPage() {
 
                     <Pagination currentPage={activePage} totalPages={totalPages} onPageChange={handlePageChange} />
                 </>
+            )}
+
+            {selectedEntry && (
+                <EntryModal entry={selectedEntry} onClose={closeModal} />
             )}
         </div>
     )
