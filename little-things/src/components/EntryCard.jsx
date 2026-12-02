@@ -1,0 +1,23 @@
+import '../styles/EntryCard.scss'
+
+export const EntryCard = ({ entry, onClick }) => {
+    return (
+        <button className={`entry-card ${entry.type}`} type="button" onClick={() => onClick(entry)}>
+            {entry.image && (
+                <img className="entry-image" src={entry.image} alt={entry.title} loading="lazy" />
+            )}
+
+            <div className="entry-content">
+                <h3 className="entry-title">{entry.title}</h3>
+
+                {entry.type === 'memory' && entry.eventDate && (
+                    <time className="entry-date" dateTime={entry.eventDate}>
+                        {new Date(entry.eventDate).toLocaleDateString('uk-UA', {
+                            timeZone: 'UTC'
+                        })}
+                    </time>
+                )}
+            </div>
+        </button>
+    )
+}

@@ -1,0 +1,45 @@
+.entry-grid {
+    column-count: 4;
+    column-gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    .entry-card {
+        break-inside: avoid;
+        margin-bottom: 24px;
+    }
+}
+
+.entry-empty {
+    padding: 60px 20px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--color-muted);
+}
+
+@media (max-width: 1200px) {
+    .entry-grid {
+        column-count: 3;
+    }
+}
+
+@media (max-width: 900px) {
+    .entry-grid {
+        column-count: 2;
+        column-gap: 16px;
+
+        .entry-card {
+            margin-bottom: 16px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .entry-grid {
+        column-count: 1;
+        max-width: 340px;
+    }
+}

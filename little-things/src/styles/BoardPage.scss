@@ -1,0 +1,27 @@
+.board-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.board-title {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--color-text);
+    margin-bottom: 24px;
+}
+
+.board-count {
+    margin-bottom: 18px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .board-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+}

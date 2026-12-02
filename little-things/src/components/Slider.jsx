@@ -27,7 +27,7 @@ export const Slider = () => {
     }, [currentIndex, isPaused])
 
     return (
-        <section lassName="slider"
+        <section className="slider"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onFocus={() => setIsPaused(true)}

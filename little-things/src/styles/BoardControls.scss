@@ -1,0 +1,120 @@
+.board-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.board-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    button {
+        padding: 10px 22px;
+        border: 1px solid transparent;
+        border-radius: 24px;
+        background-color: var(--color-secondary);
+        color: var(--color-text);
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+
+        &:hover {
+            border-color: var(--color-accent-dark);
+        }
+
+        &.active {
+            background-color: var(--color-accent-dark);
+            color: white;
+        }
+    }
+}
+
+.board-tools {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+}
+
+.board-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: #fffdfb;
+    color: var(--color-muted);
+
+    svg {
+        flex-shrink: 0;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text);
+
+        &::placeholder {
+            color: var(--color-muted);
+        }
+    }
+
+    &:focus-within {
+        border-color: var(--color-accent-dark);
+        box-shadow: 0 0 0 3px rgba(217, 167, 177, 0.2);
+    }
+}
+
+.board-sort {
+    width: 190px;
+    height: 46px;
+    flex-shrink: 0;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: #fffdfb;
+    color: var(--color-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .board-tools {
+        gap: 8px;
+    }
+
+    .board-filters {
+        gap: 6px;
+
+        button {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+    }
+
+    .board-search {
+        height: 42px;
+        padding: 0 10px;
+        gap: 6px;
+
+        input {
+            font-size: 12px;
+        }
+    }
+
+    .board-sort {
+        width: 132px;
+        height: 42px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+}
