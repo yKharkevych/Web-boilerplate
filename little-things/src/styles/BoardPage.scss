@@ -19,6 +19,22 @@
     font-size: 13px;
 }
 
+.board-loading {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+.board-error {
+    padding: 12px 16px;
+    border: 1px solid #e9bdc3;
+    border-radius: 8px;
+    background-color: #fce8eb;
+    color: var(--color-error);
+    font-size: 14px;
+}
+
 @media (max-width: 768px) {
     .board-title {
         font-size: 28px;

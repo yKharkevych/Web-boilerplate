@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Heart, Sparkles, ImagePlus, X } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
+import { addEntry } from '../services/entryService'
 import '../styles/NewEntryPage.scss'
 
 export const NewEntryPage = () => {
@@ -16,7 +17,7 @@ export const NewEntryPage = () => {
     const [image, setImage] = useState(null)
     const [preview, setPreview] = useState('')
     const [error, setError] = useState('')
-    const [success, setSuccess] = useState(false)
+    const [loading, setLoading] = useState(false)
 
     const today = new Date().toLocaleDateString('sv-SE')
 
@@ -32,7 +33,6 @@ export const NewEntryPage = () => {
     function handleTypeChange(newType) {
         setType(newType)
         setError('')
-        setSuccess(false)
     }
 
     function handleImageChange(e) {
@@ -40,7 +40,6 @@ export const NewEntryPage = () => {
         if (!file) return
 
         setError('')
-        setSuccess(false)
 
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
             setError('Оберіть фотографію у форматі JPG, PNG або WebP.')
@@ -60,14 +59,14 @@ export const NewEntryPage = () => {
     function removeImage() {
         setImage(null)
         setPreview('')
-        setSuccess(false)
         fileInput.current.value = ''
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
         setError('')
-        setSuccess(false)
+
+        if (loading) return
 
         if (!title.trim()) {
             setError('Введіть назву запису.')
@@ -102,8 +101,17 @@ export const NewEntryPage = () => {
             eventDate: type === 'memory' ? eventDate : null
         }
 
-        console.log(entry)
-        setSuccess(true)
+        setLoading(true)
+
+        try {
+            await addEntry(entry)
+            navigate('/board')
+        } catch (error) {
+            console.error(error)
+            setError('Не вдалося зберегти запис. Спробуйте ще раз.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -111,7 +119,7 @@ export const NewEntryPage = () => {
             <h2 className="new-entry-title">Новий запис ♡</h2>
             <p className="new-entry-subtitle">Збережи те, що важливо для тебе</p>
 
-            <form className="new-entry-form" onSubmit={handleSubmit} onChange={() => setSuccess(false)} noValidate>
+            <form className="new-entry-form" onSubmit={handleSubmit} noValidate>
                 <div className="entry-type">
                     <button type="button" className={type === 'memory' ? 'active' : ''} onClick={() => handleTypeChange('memory')} aria-pressed={type === 'memory'}>
                         <Heart size={20} /> Спогад
@@ -171,14 +179,12 @@ export const NewEntryPage = () => {
 
                 {error && <p className="new-entry-error" role="alert">{error}</p>}
 
-                {success && <p className="new-entry-success" role="status">Дані коректні. Запис поки не збережено.</p>}
-
                 <div className="new-entry-actions">
-                    <button type="button" className="entry-cancel" onClick={() => navigate('/board')}>
+                    <button type="button" className="entry-cancel" onClick={() => navigate('/board')} disabled={loading}>
                         Скасувати
                     </button>
-                    <button type="submit" className="entry-save">
-                        Зберегти {type === 'memory' ? 'спогад' : 'план'}
+                    <button type="submit" className="entry-save" disabled={loading}>
+                        {loading ? 'Збереження...' : type === 'memory' ? 'Зберегти спогад' : 'Зберегти план'}
                     </button>
                 </div>
             </form>

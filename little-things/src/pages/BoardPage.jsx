@@ -4,16 +4,57 @@ import { Slider } from '../components/Slider'
 import { EntryGrid } from '../components/EntryGrid'
 import { BoardControls } from '../components/BoardControls'
 import { Pagination } from '../components/Pagination'
-import { mockEntries } from '../data/mockEntries'
+import { useAuth } from '../hooks/useAuth'
+import { getEntries } from '../services/entryService'
 import '../styles/BoardPage.scss'
 
 function BoardPage() {
+    const { user } = useAuth()
     const [searchParams, setSearchParams] = useSearchParams()
     const type = searchParams.get('type')
+
+    const [userEntries, setUserEntries] = useState([])
     const [search, setSearch] = useState('')
     const [sort, setSort] = useState('newest')
     const [currentPage, setCurrentPage] = useState(1)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
     const entriesPerPage = 10
+
+    useEffect(() => {
+        let cancelled = false
+
+        async function loadEntries() {
+            setLoading(true)
+            setError('')
+            setUserEntries([])
+
+            try {
+                const data = await getEntries(user.uid)
+
+                if (!cancelled) {
+                    setUserEntries(data)
+                }
+            } catch (error) {
+                console.error(error)
+
+                if (!cancelled) {
+                    setError('Не вдалося завантажити записи.')
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false)
+                }
+            }
+        }
+
+        loadEntries()
+
+        return () => {
+            cancelled = true
+        }
+    }, [user.uid])
 
     useEffect(() => {
         setCurrentPage(1)
@@ -37,7 +78,11 @@ function BoardPage() {
         console.log(entry)
     }
 
-    const entries = mockEntries
+    function handlePageChange(page) {
+        setCurrentPage(page)
+    }
+
+    const entries = userEntries
         .filter(entry => !type || entry.type === type)
         .filter(entry => entry.title.toLowerCase().includes(search.trim().toLowerCase()))
         .sort((a, b) => {
@@ -63,10 +108,6 @@ function BoardPage() {
     const startIndex = (activePage - 1) * entriesPerPage
     const visibleEntries = entries.slice(startIndex, startIndex + entriesPerPage)
 
-    function handlePageChange(page) {
-        setCurrentPage(page)
-    }
-
     return (
         <div className="board-page">
             {!type && <Slider />}
@@ -77,11 +118,19 @@ function BoardPage() {
 
             <BoardControls type={type} onTypeChange={handleTypeChange} search={search} onSearchChange={setSearch} sort={sort} onSortChange={setSort} />
 
-            <p className="board-count">Знайдено записів: {entries.length}</p>
+            {loading ? (
+                <p className="board-loading">Завантаження записів...</p>
+            ) : error ? (
+                <p className="board-error" role="alert">{error}</p>
+            ) : (
+                <>
+                    <p className="board-count">Знайдено записів: {entries.length}</p>
 
-            <EntryGrid entries={visibleEntries} onEntryClick={handleEntryClick} />
+                    <EntryGrid entries={visibleEntries} onEntryClick={handleEntryClick} />
 
-            <Pagination currentPage={activePage} totalPages={totalPages} onPageChange={handlePageChange} />
+                    <Pagination currentPage={activePage} totalPages={totalPages} onPageChange={handlePageChange} />
+                </>
+            )}
         </div>
     )
 }

@@ -1,10 +1,25 @@
+import { useState, useEffect } from 'react'
 import '../styles/EntryCard.scss'
 
 export const EntryCard = ({ entry, onClick }) => {
+    const [imageUrl, setImageUrl] = useState('')
+
+    useEffect(() => {
+        if (!entry.image) {
+            setImageUrl('')
+            return
+        }
+
+        const url = URL.createObjectURL(entry.image)
+        setImageUrl(url)
+
+        return () => URL.revokeObjectURL(url)
+    }, [entry.image])
+
     return (
         <button className={`entry-card ${entry.type}`} type="button" onClick={() => onClick(entry)}>
-            {entry.image && (
-                <img className="entry-image" src={entry.image} alt={entry.title} loading="lazy" />
+            {entry.image && imageUrl && (
+                <img className="entry-image" src={imageUrl} alt={entry.title} loading="lazy" />
             )}
 
             <div className="entry-content">

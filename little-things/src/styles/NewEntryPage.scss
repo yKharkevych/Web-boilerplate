@@ -249,6 +249,14 @@
     color: #52745a;
 }
 
+.entry-cancel,
+.entry-save {
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
 @media (max-width: 768px) {
     .new-entry-title {
         font-size: 28px;
