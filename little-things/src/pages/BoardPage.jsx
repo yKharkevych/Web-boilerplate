@@ -1,11 +1,21 @@
-import { useAuth } from '../hooks/useAuth'
+import { useSearchParams } from 'react-router-dom'
+import { Slider } from '../components/Slider'
 
 function BoardPage() {
-    const { user, logout } = useAuth()
+    const [searchParams] = useSearchParams()
+    const type = searchParams.get('type')
 
     return (
-        <div>
-            <h1>Little Things ♡</h1>
+        <div className="board-page">
+            {!type && <Slider />}
+
+            <h2>
+                {type === 'memory' 
+                    ? 'Спогади' 
+                    : type === 'plan' 
+                        ? 'Плани' 
+                        : 'Моя дошка'}
+            </h2>
         </div>
     )
 }

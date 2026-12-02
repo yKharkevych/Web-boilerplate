@@ -11,6 +11,7 @@ export const MainLayout = () => {
                 <Navigation />
             </div>
             <main className="main-content">
+                
                 <Outlet />
             </main>
         </div>
