@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Slider } from '../components/Slider'
 import { EntryGrid } from '../components/EntryGrid'
 import { BoardControls } from '../components/BoardControls'
+import { Pagination } from '../components/Pagination'
 import { mockEntries } from '../data/mockEntries'
 import '../styles/BoardPage.scss'
 
@@ -11,6 +12,12 @@ function BoardPage() {
     const type = searchParams.get('type')
     const [search, setSearch] = useState('')
     const [sort, setSort] = useState('newest')
+    const [currentPage, setCurrentPage] = useState(1)
+    const entriesPerPage = 10
+
+    useEffect(() => {
+        setCurrentPage(1)
+    }, [type, search, sort])
 
     function handleTypeChange(newType) {
         setSearchParams(prev => {
@@ -51,6 +58,15 @@ function BoardPage() {
             }
         })
 
+    const totalPages = Math.ceil(entries.length / entriesPerPage)
+    const activePage = Math.min(currentPage, Math.max(1, totalPages))
+    const startIndex = (activePage - 1) * entriesPerPage
+    const visibleEntries = entries.slice(startIndex, startIndex + entriesPerPage)
+
+    function handlePageChange(page) {
+        setCurrentPage(page)
+    }
+
     return (
         <div className="board-page">
             {!type && <Slider />}
@@ -63,7 +79,9 @@ function BoardPage() {
 
             <p className="board-count">Знайдено записів: {entries.length}</p>
 
-            <EntryGrid entries={entries} onEntryClick={handleEntryClick} />
+            <EntryGrid entries={visibleEntries} onEntryClick={handleEntryClick} />
+
+            <Pagination currentPage={activePage} totalPages={totalPages} onPageChange={handlePageChange} />
         </div>
     )
 }
