@@ -4,15 +4,14 @@ export function useImageUrl(image) {
     const [imageUrl, setImageUrl] = useState('')
 
     useEffect(() => {
-        if (!image) {
-            setImageUrl('')
-            return
-        }
+        const url = image ? URL.createObjectURL(image) : ''
 
-        const url = URL.createObjectURL(image)
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setImageUrl(url)
 
-        return () => URL.revokeObjectURL(url)
+        return () => {
+            if (url) URL.revokeObjectURL(url)
+        }
     }, [image])
 
     return imageUrl

@@ -57,7 +57,7 @@
     color: var(--color-muted);
 }
 
-.entry-card.plan:not(:has(.entry-image)) {
+.entry-card.plan.without-image {
     min-height: 130px;
     justify-content: center;
     padding: 24px;

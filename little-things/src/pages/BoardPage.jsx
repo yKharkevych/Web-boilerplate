@@ -17,13 +17,13 @@ function BoardPage() {
     const [userEntries, setUserEntries] = useState([])
     const [search, setSearch] = useState('')
     const [sort, setSort] = useState('newest')
-    const [currentPage, setCurrentPage] = useState(1)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [selectedEntry, setSelectedEntry] = useState(null)
     const navigate = useNavigate()
 
     const entriesPerPage = 10
+    const currentPage = Math.max(1, parseInt(searchParams.get('page'), 10) || 1)
 
     useEffect(() => {
         let cancelled = false
@@ -59,10 +59,6 @@ function BoardPage() {
         }
     }, [user.uid])
 
-    useEffect(() => {
-        setCurrentPage(1)
-    }, [type, search, sort])
-
     function handleTypeChange(newType) {
         setSearchParams(prev => {
             const params = new URLSearchParams(prev)
@@ -73,16 +69,37 @@ function BoardPage() {
                 params.delete('type')
             }
 
+            params.delete('page')
             return params
         })
     }
 
-    function handleEntryClick(entry) {
-        setSelectedEntry(entry)
+    function handlePageChange(page) {
+        setSearchParams(prev => {
+            const params = new URLSearchParams(prev)
+
+            if (page === 1) {
+                params.delete('page')
+            } else {
+                params.set('page', page)
+            }
+
+            return params
+        })
     }
 
-    function handlePageChange(page) {
-        setCurrentPage(page)
+    function handleSearchChange(value) {
+        setSearch(value)
+        handlePageChange(1)
+    }
+
+    function handleSortChange(value) {
+        setSort(value)
+        handlePageChange(1)
+    }
+
+    function handleEntryClick(entry) {
+        setSelectedEntry(entry)
     }
 
     const entries = userEntries
@@ -139,8 +156,8 @@ function BoardPage() {
                 {type === 'memory' ? 'Спогади' : type === 'plan' ? 'Плани' : 'Моя дошка'}
             </h2>
 
-            <BoardControls type={type} onTypeChange={handleTypeChange} search={search} onSearchChange={setSearch} sort={sort} onSortChange={setSort} />
-
+            <BoardControls type={type} onTypeChange={handleTypeChange} search={search} onSearchChange={handleSearchChange} sort={sort} onSortChange={handleSortChange} />
+            
             {loading ? (
                 <p className="board-loading">Завантаження записів...</p>
             ) : error ? (

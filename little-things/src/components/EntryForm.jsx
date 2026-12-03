@@ -113,7 +113,7 @@ export const EntryForm = ({ entry = null }) => {
 
     return (
         <div className="new-entry-page">
-            <h2 className="new-entry-title">{isEditing ? 'Редагувати запис ♡' : 'Новий запис ♡'}</h2>
+            <h2 className="new-entry-title">{isEditing ? 'Редагувати запис' : 'Новий запис'}</h2>
             <p className="new-entry-subtitle">{isEditing ? 'Онови те, що важливо для тебе' : 'Збережи те, що важливо для тебе'}</p>
 
             <form className="new-entry-form" onSubmit={handleSubmit} noValidate>
