@@ -15,7 +15,26 @@ export async function updateEntry(entry) {
     await db.put('entries', entry)
 }
 
-export async function deleteEntry(id) {
+export async function deleteEntry(id, userId) {
     const db = await dbPromise
-    await db.delete('entries', id)
+    const transaction = db.transaction('entries', 'readwrite')
+    const entry = await transaction.store.get(id)
+
+    if (!entry || entry.userId !== userId) {
+        throw new Error('Запис не знайдено.')
+    }
+
+    await transaction.store.delete(id)
+    await transaction.done
+}
+
+export async function getEntry(id, userId) {
+    const db = await dbPromise
+    const entry = await db.get('entries', id)
+
+    if (!entry || entry.userId !== userId) {
+        throw new Error('Запис не знайдено.')
+    }
+
+    return entry
 }

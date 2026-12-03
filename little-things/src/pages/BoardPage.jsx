@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useNavigate } from 'react-router-dom'
 import { Slider } from '../components/Slider'
 import { EntryGrid } from '../components/EntryGrid'
 import { BoardControls } from '../components/BoardControls'
 import { Pagination } from '../components/Pagination'
 import { EntryModal } from '../components/EntryModal'
 import { useAuth } from '../hooks/useAuth'
-import { getEntries } from '../services/entryService'
+import { getEntries, deleteEntry } from '../services/entryService'
 import '../styles/BoardPage.scss'
 
 function BoardPage() {
@@ -21,6 +21,7 @@ function BoardPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [selectedEntry, setSelectedEntry] = useState(null)
+    const navigate = useNavigate()
 
     const entriesPerPage = 10
 
@@ -114,6 +115,22 @@ function BoardPage() {
         setSelectedEntry(null)
     }
 
+    function handleEdit(entry) {
+        closeModal()
+        navigate(`/edit/${entry.id}`)
+    }
+
+    async function handleDelete(entry) {
+        await deleteEntry(entry.id, user.uid)
+        setUserEntries(prev => prev.filter(item => item.id !== entry.id))
+        closeModal()
+    }
+
+    function handleComplete(entry) {
+        closeModal()
+        navigate(`/edit/${entry.id}`, { state: { isCompleting: true } })
+    }
+
     return (
         <div className="board-page">
             {!type && <Slider />}
@@ -139,7 +156,7 @@ function BoardPage() {
             )}
 
             {selectedEntry && (
-                <EntryModal entry={selectedEntry} onClose={closeModal} />
+                    <EntryModal entry={selectedEntry} onClose={closeModal} onEdit={handleEdit} onDelete={handleDelete} onComplete={handleComplete} />
             )}
         </div>
     )

@@ -181,6 +181,107 @@
     }
 }
 
+.entry-modal.delete-mode {
+    max-width: 440px;
+}
+
+.delete-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 30px;
+    text-align: center;
+
+    h2 {
+        font-family: Georgia, serif;
+        font-size: 28px;
+        font-style: italic;
+        font-weight: 400;
+        color: var(--color-text);
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+}
+
+.delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #fce8eb;
+    color: var(--color-error);
+}
+
+.delete-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.delete-cancel,
+.delete-submit {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.delete-cancel {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-secondary);
+    }
+}
+
+.delete-submit {
+    background-color: var(--color-error);
+    border-color: var(--color-error);
+    color: white;
+
+    &:hover:not(:disabled) {
+        background-color: #9e3c49;
+    }
+}
+
+@media (max-width: 480px) {
+    .delete-confirm {
+        padding: 20px;
+
+        h2 {
+            font-size: 24px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .delete-cancel,
+    .delete-submit {
+        transition: none;
+    }
+}
+
 @keyframes modal-appear {
     from {
         opacity: 0;
